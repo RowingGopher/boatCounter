@@ -50,7 +50,7 @@ for boatClass in allowedBoatClasses:
         if boatClasses[i] == boatClass:
             inServiceTime = digToTotalMinutes(raceTimes[i])
             start = inServiceTime - (boatTime / 2)
-            end = inServiceTime - (boatTime / 2)
+            end = inServiceTime + (boatTime / 2)
             races.append([start,end])
 
     races.sort()
