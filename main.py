@@ -43,8 +43,17 @@ totalBoats = 0
 
 print("Boats needed for the regatta:")
 
+# For each class, the algorithm checks if a boat has no conflicts with another boat.
+# This means that the time they start is equal to or past the end time of the other
+# boats of the same class. If there is, then that boats end is time exchanged with that
+# the other boats time in the array. If there is no boat, that boats end time is
+# appended onto the array that tracks return times. At the end of checking every race of
+# that boat class, the length of the array is taken and messages the user through the
+# terminal on the total boats needed.
 for boatClass in allowedBoatClasses:
 
+    # Generates an array that contains each boat in the class that is being looked at's
+    # start and end time.
     races = []
     for i in range(numRaces):
         if boatClasses[i] == boatClass:
@@ -55,8 +64,9 @@ for boatClass in allowedBoatClasses:
 
     races.sort()
 
+    # Appends a boat onto the boatFreeAt array if there is no boat available, or it is
+    # the first to be investigated.
     boatFreeAt = []
-
     for race in races:
         start = race[0]
         end = race[1]
